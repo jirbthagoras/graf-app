@@ -154,6 +154,7 @@
     .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
     .btn-primary:hover { background: var(--primary-dark); }
     .btn-success { background: var(--success); color: #fff; border-color: var(--success); }
+    .btn-warning { background: var(--warning); color: #fff; border-color: var(--warning); }
     .btn-sm { padding: 6px 11px; font-size: 12px; }
 
     .content { padding: 24px 28px; }
@@ -187,6 +188,8 @@
       margin-bottom: 16px;
       padding-bottom: 12px;
       border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 8px;
     }
     .card-title { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
 
@@ -206,30 +209,25 @@
     .form-control:focus { outline: none; border-color: var(--primary); background: #fff; }
 
     /* Map & Graph Containers */
-    .visual-stage {
-      position: relative;
-      width: 100%;
-    }
-    #map { height: 430px; width: 100%; border-radius: 10px; border: 1px solid var(--border); z-index: 1; }
-    #svgGraphContainer {
+    #map { height: 460px; width: 100%; border-radius: 10px; border: 1px solid var(--border); z-index: 1; }
+    #svgGraphCard {
       display: none;
+    }
+    .svg-graph-wrap {
       background: #f8fafc;
       border-radius: 10px;
       border: 1px solid var(--border);
-      padding: 12px;
-      text-align: center;
+      padding: 14px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
     }
-    .print-mode-badge {
-      display: none;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--primary-dark);
-      background: #dbeafe;
-      padding: 4px 10px;
-      border-radius: 6px;
-      margin-bottom: 6px;
+    #abstractSvg, #exploreSvg {
+      display: block;
+      margin: 0 auto;
+      width: 100%;
+      max-width: 520px;
+      height: auto;
     }
     .view-toggle { display: flex; background: #f1f5f9; padding: 4px; border-radius: 8px; gap: 4px; }
     .toggle-btn {
@@ -284,10 +282,10 @@
     .badge-purple { background: #f3e8ff; color: #6b21a8; }
 
     /* Bar Chart CSS */
-    .bar-chart { display: flex; align-items: flex-end; gap: 14px; height: 190px; padding: 20px 10px 0; border-bottom: 2px solid var(--border); }
-    .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; }
+    .bar-chart { display: flex; align-items: flex-end; gap: 14px; height: 210px; padding: 26px 10px 0; border-bottom: 2px solid var(--border); }
+    .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; min-width: 0; }
     .bar-fill {
-      width: 100%; max-width: 48px;
+      width: 100%; max-width: 52px;
       background: linear-gradient(180deg, var(--primary) 0%, #3b82f6 100%);
       border-radius: 6px 6px 0 0;
       transition: height 0.4s ease;
@@ -295,8 +293,8 @@
       display: flex; justify-content: center;
     }
     .bar-fill.optimal { background: linear-gradient(180deg, #059669 0%, #10b981 100%); }
-    .bar-val { position: absolute; top: -20px; font-size: 11px; font-weight: 700; white-space: nowrap; }
-    .bar-lbl { margin-top: 8px; font-size: 11.5px; font-weight: 600; text-align: center; color: var(--muted); }
+    .bar-val { position: absolute; top: -21px; font-size: 11px; font-weight: 700; white-space: nowrap; color: #0f172a; }
+    .bar-lbl { margin-top: 8px; font-size: 11.5px; font-weight: 600; text-align: center; color: var(--muted); line-height: 1.25; }
 
     /* Algo Cards Grid */
     .algo-card {
@@ -326,12 +324,91 @@
       box-shadow: none !important;
       color: #ffffff !important;
       font-weight: 800 !important;
-      font-size: 12px !important;
+      font-size: 13px !important;
       padding: 0 !important;
       margin: 0 !important;
     }
     .node-circle-label::before {
       display: none !important;
+    }
+
+    /* Exploration Interactive Controls & Highlights */
+    .algo-pill-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .algo-tab-btn {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .algo-tab-btn:hover {
+      border-color: #93c5fd;
+      background: #eff6ff;
+    }
+    .algo-tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(29, 78, 216, 0.3);
+    }
+    .ds-inspector-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 10px;
+      padding: 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      line-height: 1.65;
+    }
+    .ds-inspector-title {
+      color: #38bdf8;
+      font-weight: 700;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .step-row-clickable {
+      cursor: pointer;
+    }
+    .step-row-active td {
+      background: #dbeafe !important;
+      font-weight: 600;
+      border-top: 1.5px solid #60a5fa;
+      border-bottom: 1.5px solid #60a5fa;
+    }
+    .cell-active-edge {
+      background: #dbeafe !important;
+      color: #1e40af !important;
+      font-weight: 800;
+    }
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 10px;
+      justify-content: center;
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      margin-right: 5px;
+      vertical-align: middle;
     }
 
     /* In-Use Algorithm Review Card & Highlight */
@@ -413,11 +490,11 @@
     .print-report-header { display: none; }
 
     /* ===================================================================== */
-    /* PRINT / PDF OPTIMIZATION STYLES (Anti-Blank Page, Semua Menu Rapi)    */
+    /* PRINT / PDF OPTIMIZATION STYLES (SEMUA 6 MENU RAPI & BEBAS TABRAKAN)  */
     /* ===================================================================== */
     @page {
       size: A4 portrait;
-      margin: 10mm 11mm 12mm 11mm;
+      margin: 0;
     }
 
     @media print {
@@ -430,7 +507,8 @@
         display: block !important;
         height: auto !important;
         overflow: visible !important;
-        font-size: 10pt;
+        font-size: 9.5pt;
+        padding: 10mm 12mm !important;
       }
       .sidebar, .topbar, .view-toggle, .btn, .leaflet-control-zoom, .no-print {
         display: none !important;
@@ -451,11 +529,11 @@
         justify-content: space-between;
         align-items: center;
         border-bottom: 2.5px solid #1e3a8a;
-        padding-bottom: 8px;
-        margin-bottom: 12px;
+        padding-bottom: 7px;
+        margin-bottom: 10px;
       }
       .print-report-header h1 {
-        font-size: 14.5pt;
+        font-size: 13.5pt;
         color: #1e3a8a;
         margin-bottom: 2px;
       }
@@ -470,7 +548,7 @@
         line-height: 1.35;
       }
 
-      /* Single-column structured flow on print so nothing overflows or pushes to page 2 */
+      /* Single-column structured flow on print */
       .grid-dashboard {
         display: block !important;
       }
@@ -478,7 +556,7 @@
         box-shadow: none !important;
         border: 1px solid #cbd5e1 !important;
         border-radius: 8px !important;
-        padding: 10px 12px !important;
+        padding: 11px 13px !important;
         margin-bottom: 10px !important;
         break-inside: auto !important;
         page-break-inside: auto !important;
@@ -490,13 +568,13 @@
         page-break-after: avoid !important;
       }
       .card-title {
-        font-size: 11pt !important;
+        font-size: 10.5pt !important;
       }
 
-      /* Compact Parameter Summary in Print (Keep together cleanly on Page 1) */
+      /* Compact Parameter Summary in Print */
       .dashboard-sidebar-col {
         display: grid !important;
-        grid-template-columns: 1fr 1fr !important;
+        grid-template-columns: 1.15fr 0.85fr !important;
         gap: 10px !important;
         margin-bottom: 10px !important;
         break-inside: avoid !important;
@@ -507,43 +585,41 @@
         break-inside: avoid !important;
       }
       .form-group { margin-bottom: 5px !important; }
-      .form-label { font-size: 8pt !important; margin-bottom: 2px !important; }
-      .form-control {
+      .form-label { font-size: 7.5pt !important; margin-bottom: 2px !important; }
+      select.form-control, input.form-control {
+        -webkit-appearance: none !important;
+        appearance: none !important;
         padding: 3px 7px !important;
-        font-size: 9pt !important;
+        font-size: 8.5pt !important;
+        font-weight: 600 !important;
         border: 1px solid #cbd5e1 !important;
         background: #f8fafc !important;
+        color: #0f172a !important;
       }
 
-      /* DUAL VISUALIZATION IN PDF: Fit comfortably on Page 1 right below parameters! */
-      .visual-stage {
-        display: grid !important;
-        grid-template-columns: 1fr 1fr !important;
-        gap: 10px !important;
-        align-items: stretch !important;
+      /* DASHBOARD: SEPARATE SQUARE VISUAL SECTIONS IN PDF (520x520 CENTERED) */
+      #realMapCard,
+      #svgGraphCard {
+        display: block !important;
+        width: 100% !important;
         break-inside: avoid !important;
         page-break-inside: avoid !important;
       }
-      .visual-box {
-        border: 1px solid #cbd5e1 !important;
-        border-radius: 8px !important;
-        padding: 6px !important;
-        background: #ffffff !important;
-        display: flex !important;
-        flex-direction: column !important;
-      }
-      .print-mode-badge {
-        display: inline-block !important;
-        align-self: flex-start;
-        font-size: 8pt !important;
-        padding: 2px 7px !important;
-        margin-bottom: 4px !important;
-      }
       #map {
         display: block !important;
-        height: 215px !important;
-        width: 100% !important;
-        border-radius: 6px !important;
+        margin: 0 auto !important;
+        width: 520px !important;
+        height: 520px !important;
+        border-radius: 10px !important;
+        border: 1.5px solid #94a3b8 !important;
+        background: #e2e8f0 !important;
+        overflow: hidden !important;
+      }
+      #map img.leaflet-tile {
+        max-width: none !important;
+        max-height: none !important;
+        visibility: visible !important;
+        opacity: 1 !important;
       }
       #map .leaflet-overlay-pane svg,
       #map .leaflet-tooltip-pane {
@@ -551,30 +627,62 @@
         visibility: visible !important;
         opacity: 1 !important;
       }
-      #svgGraphContainer {
+      .svg-graph-wrap {
         display: flex !important;
-        flex-direction: column !important;
         justify-content: center !important;
-        height: 215px !important;
-        padding: 4px !important;
-        border: none !important;
+        align-items: center !important;
+        width: 460px !important;
+        height: 460px !important;
+        margin: 0 auto !important;
+        padding: 8px !important;
+        border-radius: 10px !important;
+        border: 1.5px solid #94a3b8 !important;
         background: #f8fafc !important;
       }
+      #dashboard .svg-graph-wrap {
+        width: 520px !important;
+        height: 520px !important;
+      }
       #abstractSvg {
+        display: block !important;
+        margin: 0 auto !important;
+        width: 500px !important;
+        height: 500px !important;
+      }
+      #exploreSvg {
+        display: block !important;
+        margin: 0 auto !important;
+        width: 440px !important;
+        height: 440px !important;
+      }
+
+      /* EKSPLORASI GRAF: STACK 1 KOLOM AGAR TIDAK ADA HALAMAN KOSONG */
+      .explore-print-stack {
+        display: block !important;
+      }
+      .explore-print-stack > div {
         width: 100% !important;
-        height: 190px !important;
-        max-height: 190px !important;
+        margin-bottom: 10px !important;
+      }
+      .explore-trace-scroll {
+        max-height: none !important;
+        overflow: visible !important;
+      }
+      .ds-inspector-box {
+        padding: 10px 12px !important;
+        font-size: 8.5pt !important;
+        break-inside: avoid !important;
       }
 
       /* Route pills & Stats compact */
       .route-options-bar {
         grid-template-columns: repeat(3, 1fr) !important;
         gap: 6px !important;
-        margin-top: 8px !important;
+        margin-top: 10px !important;
         break-inside: avoid !important;
       }
       .route-pill {
-        padding: 5px 8px !important;
+        padding: 6px 8px !important;
         border-width: 1.5px !important;
       }
       .grid-4 {
@@ -584,22 +692,51 @@
         break-inside: avoid !important;
       }
       .stat-box { padding: 6px 8px !important; }
-      .stat-val { font-size: 11pt !important; }
+      .stat-val { font-size: 10.5pt !important; }
 
       /* Active Algo Review Box on Bandingkan Page */
       .active-algo-review-box {
-        padding: 10px 12px !important;
-        margin-bottom: 10px !important;
+        padding: 9px 11px !important;
+        margin-bottom: 9px !important;
         break-inside: avoid !important;
       }
       .mini-metric {
-        padding: 5px 8px !important;
-        min-width: 90px !important;
+        padding: 4px 7px !important;
+        min-width: 85px !important;
       }
 
-      /* Tables & Charts */
-      table { font-size: 8.5pt !important; }
-      th, td { padding: 5px 7px !important; }
+      /* BANDINGKAN ALGORITMA: GRAFIK STATISTIK FULL-WIDTH RAPI TANPA TABRAKAN */
+      .compare-charts-print-stack {
+        display: block !important;
+      }
+      .compare-charts-print-stack .card {
+        width: 100% !important;
+        margin-bottom: 10px !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      .compare-charts-print-stack .bar-chart {
+        height: 175px !important;
+        padding: 26px 16px 0 !important;
+        gap: 18px !important;
+      }
+      .compare-charts-print-stack .bar-fill {
+        max-width: 54px !important;
+      }
+      .compare-charts-print-stack .bar-val {
+        font-size: 8.5pt !important;
+        top: -19px !important;
+      }
+      .compare-charts-print-stack .bar-lbl {
+        font-size: 8.5pt !important;
+        margin-top: 6px !important;
+        line-height: 1.25 !important;
+      }
+
+      /* Tables & General Grids */
+      .table-wrap { overflow: visible !important; }
+      table { font-size: 8.2pt !important; width: 100% !important; table-layout: auto !important; }
+      th, td { padding: 4.5px 6px !important; word-break: break-word !important; }
       thead { display: table-header-group; }
       tr { break-inside: avoid; page-break-inside: avoid; }
 
@@ -607,17 +744,23 @@
         grid-template-columns: 1fr 1fr !important;
         gap: 10px !important;
         break-inside: avoid !important;
+        page-break-inside: avoid !important;
       }
       .grid-3 {
         grid-template-columns: repeat(2, 1fr) !important;
         gap: 10px !important;
       }
       .algo-card, .challenge-item {
-        padding: 10px !important;
+        padding: 9px !important;
         break-inside: avoid !important;
         page-break-inside: avoid !important;
       }
-      .bar-chart { height: 135px !important; padding-top: 18px !important; }
+      .bar-chart {
+        height: 140px !important;
+        padding-top: 20px !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
     }
 
     @media (max-width: 960px) {
@@ -646,7 +789,7 @@
         <span>📊</span> <span>Dashboard & Peta</span>
       </li>
       <li class="nav-item" data-target="eksplorasi">
-        <span>🕸️</span> <span>Eksplorasi Graf</span>
+        <span>🕸️</span> <span>Eksplorasi Graf</span> <span class="nav-badge">7</span>
       </li>
       <li class="nav-item" data-target="algoritma">
         <span>⚙️</span> <span>7 Algoritma Graf</span> <span class="nav-badge">7</span>
@@ -677,17 +820,17 @@
         <p id="pageSubtitle">Pemodelan rute nyata Kota Semarang (Polines – Lawang Sewu) menggunakan Leaflet.js & Teori Graf</p>
       </div>
       <div class="topbar-actions">
-        <button class="btn" onclick="prepareAndPrint()">🖨️ Cetak Laporan PDF (Dual Mode)</button>
+        <button class="btn" id="btnPrintReport" onclick="prepareAndPrint()">🖨️ Cetak Laporan PDF (Dashboard)</button>
         <button class="btn btn-primary" onclick="runActiveSimulation()">▶️ Jalankan Simulasi</button>
       </div>
     </header>
 
     <div class="content">
-      <!-- HEADER KHUSUS CETAK PDF -->
+      <!-- HEADER KHUSUS CETAK PDF (DINAMIS PER MENU) -->
       <div class="print-report-header">
         <div>
-          <h1>Laporan Analisis Rute & Algoritma Graf – Kota Semarang</h1>
-          <p>Graph Route Explorer • Modul M12 Graf dan Aplikasinya (Mode Peta Real & Mode Graf Abstraksi)</p>
+          <h1 id="printReportTitle">Laporan Analisis Rute & Algoritma Graf – Kota Semarang</h1>
+          <p id="printReportSubtitle">Graph Route Explorer • Modul M12 Graf dan Aplikasinya (Mode Peta Real & Mode Graf Abstraksi)</p>
         </div>
         <div class="print-report-meta">
           <strong>D4 Teknologi Rekayasa Komputer</strong><br>
@@ -697,7 +840,7 @@
       </div>
 
       <!-- ========================================================= -->
-      <!-- 1. DASHBOARD & PETA NAVIGASI (Halaman 2)                  -->
+      <!-- 1. DASHBOARD & PETA NAVIGASI                              -->
       <!-- ========================================================= -->
       <section id="dashboard" class="page-section active">
         <div class="grid-dashboard">
@@ -749,31 +892,19 @@
             </div>
           </div>
 
-          <!-- Panel Peta Leaflet & Abstraksi Graf -->
+          <!-- Panel Peta Leaflet & Abstraksi Graf (2 Section Kotak Persegi di PDF) -->
           <div>
-            <div class="card">
+            <!-- SECTION 1: MODE REAL (LEAFLET OPENSTREETMAP) -->
+            <div class="card" id="realMapCard">
               <div class="card-header">
-                <div class="card-title">🗺️ Visualisasi Spasial (Mode Real & Mode Graf)</div>
+                <div class="card-title">🗺️ 1. Visualisasi Mode Real (Peta Spasial Semarang – OpenStreetMap)</div>
                 <div class="view-toggle">
                   <button class="toggle-btn active" id="btnViewMap" onclick="switchMapMode('map')">Mode Real (OpenStreetMap)</button>
                   <button class="toggle-btn" id="btnViewGraph" onclick="switchMapMode('graph')">Mode Graf (Abstraksi SVG)</button>
                 </div>
               </div>
 
-              <!-- Stage yang menampilkan 1 mode di layar, dan KEDUA mode berdampingan saat Print PDF -->
-              <div class="visual-stage">
-                <!-- Real Map Box -->
-                <div class="visual-box" id="realMapBox">
-                  <span class="print-mode-badge">1. Mode Real (Peta Spasial Semarang)</span>
-                  <div id="map"></div>
-                </div>
-
-                <!-- Abstract Graph Box -->
-                <div class="visual-box" id="svgGraphContainer">
-                  <span class="print-mode-badge">2. Mode Graf (Topologi Abstraksi)</span>
-                  <svg id="abstractSvg" viewBox="0 0 760 390" style="width:100%; max-height:410px;"></svg>
-                </div>
-              </div>
+              <div id="map"></div>
 
               <!-- Pilihan Rute yang Mungkin Dihasilkan -->
               <div style="margin-top:14px;">
@@ -784,7 +915,22 @@
               </div>
             </div>
 
-            <!-- Metrik Hasil Pencarian -->
+            <!-- SECTION 2: MODE GRAF (ABSTRAKSI SVG) -->
+            <div class="card" id="svgGraphCard">
+              <div class="card-header">
+                <div class="card-title">🕸️ 2. Visualisasi Mode Graf (Topologi Abstraksi G = (V, E))</div>
+                <div class="view-toggle">
+                  <button class="toggle-btn" onclick="switchMapMode('map')">Mode Real (OpenStreetMap)</button>
+                  <button class="toggle-btn active" onclick="switchMapMode('graph')">Mode Graf (Abstraksi SVG)</button>
+                </div>
+              </div>
+
+              <div class="svg-graph-wrap">
+                <svg id="abstractSvg" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid meet"></svg>
+              </div>
+            </div>
+
+            <!-- SECTION 3: METRIK HASIL PENCARIAN & TRACE -->
             <div class="card trace-card">
               <div class="card-header">
                 <div class="card-title">📍 Hasil Pencarian Rute & Trace Langkah Algoritma</div>
@@ -829,14 +975,102 @@
       </section>
 
       <!-- ========================================================= -->
-      <!-- 2. EKSPLORASI GRAF (Halaman 3)                            -->
+      <!-- 2. EKSPLORASI GRAF INTERAKTIF (7 ALGORITMA STEP-BY-STEP)  -->
       <!-- ========================================================= -->
       <section id="eksplorasi" class="page-section">
+        <!-- Panel Kontrol Eksplorasi 7 Algoritma -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🔬 Laboratorium Eksplorasi Interaktif 7 Algoritma Graf</div>
+            <span class="badge badge-purple" id="exploreModeBadge">Mode: Dijkstra</span>
+          </div>
+
+          <!-- Tombol Pilih Cepat 7 Algoritma -->
+          <div class="algo-pill-tabs no-print" id="exploreAlgoTabs">
+            <button class="algo-tab-btn" data-algo="bfs" onclick="selectExploreAlgo('bfs')">1. BFS (Queue)</button>
+            <button class="algo-tab-btn" data-algo="dfs" onclick="selectExploreAlgo('dfs')">2. DFS (Stack)</button>
+            <button class="algo-tab-btn active" data-algo="dijkstra" onclick="selectExploreAlgo('dijkstra')">3. Dijkstra (PQ)</button>
+            <button class="algo-tab-btn" data-algo="astar" onclick="selectExploreAlgo('astar')">4. A* (Heuristik)</button>
+            <button class="algo-tab-btn" data-algo="floyd" onclick="selectExploreAlgo('floyd')">5. Floyd-Warshall (DP)</button>
+            <button class="algo-tab-btn" data-algo="prim" onclick="selectExploreAlgo('prim')">6. Prim (MST)</button>
+            <button class="algo-tab-btn" data-algo="kruskal" onclick="selectExploreAlgo('kruskal')">7. Kruskal (Union-Find)</button>
+          </div>
+
+          <!-- Parameter & Kontrol Step-by-Step -->
+          <div class="grid-4" style="background:#f8fafc; padding:12px; border-radius:10px; border:1px solid var(--border); margin-bottom:16px;">
+            <div>
+              <label class="form-label">Simpul Awal (Start)</label>
+              <select id="expStartNode" class="form-control" onchange="syncExploreNodes()"></select>
+            </div>
+            <div>
+              <label class="form-label">Simpul Tujuan (Goal)</label>
+              <select id="expEndNode" class="form-control" onchange="syncExploreNodes()"></select>
+            </div>
+            <div class="no-print">
+              <label class="form-label">Kontrol Step-by-Step Eksekusi</label>
+              <div style="display:flex; gap:6px;">
+                <button class="btn btn-sm" onclick="stepExplore(-1)" title="Langkah Sebelumnya">⏮️ Prev</button>
+                <button class="btn btn-primary btn-sm" onclick="stepExplore(1)" title="Langkah Berikutnya">Next ⏭️</button>
+                <button class="btn btn-success btn-sm" id="btnAutoPlayExplore" onclick="toggleAutoPlayExplore()">▶️ Auto</button>
+                <button class="btn btn-sm" onclick="resetExploreToFinal()" title="Tampilkan Hasil Akhir">🏁 Akhir</button>
+              </div>
+            </div>
+            <div>
+              <label class="form-label">Progres Langkah Algoritma</label>
+              <div class="stat-box" style="padding:7px 10px;">
+                <div style="font-size:13px; font-weight:800; color:var(--primary);" id="expStepCounter">Langkah Akhir (7 / 7)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kanvas Graf Interaktif + Inspector Struktur Data (Stack 1 kolom di PDF agar rapi) -->
+          <div class="grid-2 explore-print-stack" style="align-items:start;">
+            <div>
+              <div class="svg-graph-wrap">
+                <svg id="exploreSvg" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid meet"></svg>
+              </div>
+              <div class="legend-row">
+                <span><i class="legend-dot" style="background:#2563eb;"></i>Start</span>
+                <span><i class="legend-dot" style="background:#ef4444;"></i>Goal</span>
+                <span><i class="legend-dot" style="background:#f59e0b;"></i>Sedang Diproses</span>
+                <span><i class="legend-dot" style="background:#10b981;"></i>Sudah Dikunjungi</span>
+                <span><i class="legend-dot" style="background:#7c3aed;"></i>Sisi MST</span>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:14px;">
+              <!-- Live Data Structure Inspector -->
+              <div class="ds-inspector-box">
+                <div class="ds-inspector-title">
+                  <span id="dsStructName">STRUKTUR DATA INTERNAL: PRIORITY QUEUE</span>
+                  <span id="dsComplexityTag">O((V + E) log V)</span>
+                </div>
+                <div id="dsInspectorContent"></div>
+              </div>
+
+              <!-- Tabel Trace Klikable -->
+              <div class="table-wrap explore-trace-scroll" style="max-height:335px; overflow-y:auto; border:1px solid var(--border); border-radius:10px;">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Step</th>
+                      <th>Fokus</th>
+                      <th>State / Nilai</th>
+                      <th>Operasi Algoritma</th>
+                    </tr>
+                  </thead>
+                  <tbody id="exploreStepTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Properti Graf & Derajat -->
         <div class="grid-2">
-          <!-- Informasi & Properti Graf -->
           <div class="card">
             <div class="card-header">
-              <div class="card-title">📐 Informasi & Properti Struktur Graf</div>
+              <div class="card-title">📐 Informasi & Properti Struktur Graf G = (V, E)</div>
             </div>
             <table>
               <tbody>
@@ -876,35 +1110,45 @@
           </div>
         </div>
 
+        <!-- Matriks Dinamis (Menyorot Sisi Aktif & Matriks All-Pairs Floyd-Warshall) -->
         <div class="grid-2">
-          <!-- Adjacency Matrix -->
           <div class="card">
             <div class="card-header">
               <div class="card-title">🔢 Matriks Ketetanggaan (Adjacency Matrix)</div>
+              <span class="badge badge-blue">Highlight Jalur Aktif</span>
             </div>
             <div class="table-wrap" id="adjMatrixContainer"></div>
           </div>
 
-          <!-- Weight Matrix -->
           <div class="card">
             <div class="card-header">
-              <div class="card-title">⚖️ Matriks Bobot (Weight Matrix - km)</div>
+              <div class="card-title">⚖️ Matriks Bobot Langsung (Weight Matrix - km)</div>
+              <span class="badge badge-blue">Highlight Jalur Aktif</span>
             </div>
             <div class="table-wrap" id="weightMatrixContainer"></div>
           </div>
         </div>
 
-        <!-- Incidence Matrix -->
-        <div class="card">
-          <div class="card-header">
-            <div class="card-title">🧮 Matriks Insidensi (Incidence Matrix |V| × |E|)</div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">🧮 Matriks Insidensi (Incidence Matrix |V| × |E|)</div>
+            </div>
+            <div class="table-wrap" id="incidenceMatrixContainer"></div>
           </div>
-          <div class="table-wrap" id="incidenceMatrixContainer"></div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">🌐 Matriks Jarak Terpendek All-Pairs (Floyd-Warshall)</div>
+              <span class="badge badge-amber">O(V³)</span>
+            </div>
+            <div class="table-wrap" id="floydMatrixContainer"></div>
+          </div>
         </div>
       </section>
 
       <!-- ========================================================= -->
-      <!-- 3. BEDAH 7 ALGORITMA GRAF (Halaman 4)                     -->
+      <!-- 3. BEDAH 7 ALGORITMA GRAF                                 -->
       <!-- ========================================================= -->
       <section id="algoritma" class="page-section">
         <div class="card">
@@ -913,14 +1157,14 @@
             <span class="badge badge-purple">Teori & Kompleksitas Big-O</span>
           </div>
           <p class="no-print" style="font-size:13.5px; color:var(--muted); margin-bottom:18px;">
-            Klik tombol <strong>"Uji di Dashboard"</strong> pada masing-masing kartu algoritma untuk mensimulasikan langkah eksekusi dan rute yang dihasilkannya pada peta Kota Semarang.
+            Klik <strong>"Eksplorasi Step-by-Step"</strong> untuk membedah struktur data & langkah algoritma di menu Eksplorasi Graf, atau <strong>"Uji di Dashboard"</strong> untuk melihat rute di peta Semarang.
           </p>
           <div id="algoCardsGrid" class="grid-3"></div>
         </div>
       </section>
 
       <!-- ========================================================= -->
-      <!-- 4. BANDINGKAN ALGORITMA & PREDIKSI BIAYA (Halaman 5)      -->
+      <!-- 4. BANDINGKAN ALGORITMA & PREDIKSI BIAYA                  -->
       <!-- ========================================================= -->
       <section id="bandingkan" class="page-section">
         <div class="card">
@@ -931,10 +1175,8 @@
             </div>
           </div>
 
-          <!-- Review Otomatis Algoritma yang Sedang Aktif di Dashboard -->
           <div id="activeAlgoReviewBanner" class="active-algo-review-box"></div>
 
-          <!-- Filter Dinamis di Halaman Perbandingan -->
           <div class="grid-4" style="margin-bottom:18px; background:#f8fafc; padding:14px; border-radius:10px; border:1px solid var(--border);">
             <div>
               <label class="form-label">Titik Awal (Start)</label>
@@ -963,7 +1205,6 @@
             </div>
           </div>
 
-          <!-- Tabel Perbandingan 7 Algoritma -->
           <div class="table-wrap">
             <table>
               <thead>
@@ -987,11 +1228,12 @@
           </p>
         </div>
 
-        <!-- Grafik Perbandingan Jarak & Biaya -->
-        <div class="grid-2">
+        <!-- Grafik Perbandingan Jarak & Biaya (Stack 1 kolom lebar saat Print PDF agar angka & label bersih) -->
+        <div class="grid-2 compare-charts-print-stack">
           <div class="card">
             <div class="card-header">
               <div class="card-title">📏 Grafik Perbandingan Jarak Rute (km)</div>
+              <span class="badge badge-green">Hijau = Jarak Terpendek</span>
             </div>
             <div id="distBarChart" class="bar-chart"></div>
           </div>
@@ -999,6 +1241,7 @@
           <div class="card">
             <div class="card-header">
               <div class="card-title">💰 Grafik Perbandingan Prediksi Biaya (Rp)</div>
+              <span class="badge badge-blue">Biru Tebal = Algoritma In-Use</span>
             </div>
             <div id="costBarChart" class="bar-chart"></div>
           </div>
@@ -1006,7 +1249,7 @@
       </section>
 
       <!-- ========================================================= -->
-      <!-- 5. TUGAS / CHALLENGE (Halaman 6)                          -->
+      <!-- 5. TUGAS / CHALLENGE                                      -->
       <!-- ========================================================= -->
       <section id="challenge" class="page-section">
         <div class="grid-2">
@@ -1055,7 +1298,7 @@
                   <span class="badge badge-amber">Bobot 25%</span>
                 </div>
                 <p style="font-size:12.5px; color:var(--muted); margin:6px 0 10px;">
-                  Berapa jarak terpendek antara Simpul <strong>F (Kariadi)</strong> menuju <strong>D (Simpang Lima)</strong> berdasarkan matriks Floyd-Warshall?
+                  Berapa jarak terpendek antara Simpul <strong>F (Kaligarang / RS Kariadi)</strong> menuju <strong>D (Simpang Lima)</strong> berdasarkan matriks Floyd-Warshall?
                 </p>
                 <div style="display:flex; gap:8px;">
                   <input type="number" step="0.1" id="ans3" class="form-control" placeholder="Contoh: 3.7">
@@ -1081,7 +1324,6 @@
             </div>
           </div>
 
-          <!-- Rubrik Penilaian & Export Dataset -->
           <div>
             <div class="card">
               <div class="card-header">
@@ -1112,7 +1354,7 @@
       </section>
 
       <!-- ========================================================= -->
-      <!-- 6. TENTANG APLIKASI (Halaman 7)                           -->
+      <!-- 6. TENTANG APLIKASI                                       -->
       <!-- ========================================================= -->
       <section id="tentang" class="page-section">
         <div class="card">
@@ -1157,16 +1399,16 @@
   <!-- EMBEDDED APPLICATION LOGIC -->
   <script>
     // =========================================================================
-    // 1. DATA MODEL GRAF KOTA SEMARANG (Sesuai Modul M12 Polines)
+    // 1. DATA MODEL GRAF KOTA SEMARANG (Simetris pada Kanvas Persegi 600x600)
     // =========================================================================
     const NODES = {
-      A: { id: 'A', name: 'Polines (Tembalang)', short: 'Polines', lat: -7.0522, lng: 110.4357, svgX: 80,  svgY: 195, color: '#2563eb' },
-      B: { id: 'B', name: 'Jatingaleh / Gombel', short: 'Jatingaleh', lat: -7.0325, lng: 110.4228, svgX: 250, svgY: 85,  color: '#4f46e5' },
-      C: { id: 'C', name: 'Sampangan / Tugu Muda Sel.', short: 'Sampangan', lat: -7.0185, lng: 110.4025, svgX: 250, svgY: 205, color: '#4f46e5' },
-      D: { id: 'D', name: 'Simpang Lima Semarang', short: 'Simpang Lima', lat: -6.9904, lng: 110.4229, svgX: 470, svgY: 85,  color: '#4f46e5' },
-      E: { id: 'E', name: 'Pandanaran / Tugumuda Tim.', short: 'Pandanaran', lat: -6.9885, lng: 110.4135, svgX: 470, svgY: 205, color: '#4f46e5' },
-      F: { id: 'F', name: 'Kaligarang / RS Kariadi', short: 'Kaligarang', lat: -6.9968, lng: 110.4048, svgX: 355, svgY: 315, color: '#4f46e5' },
-      G: { id: 'G', name: 'Lawang Sewu', short: 'Lawang Sewu', lat: -6.9839, lng: 110.4105, svgX: 660, svgY: 195, color: '#ef4444' }
+      A: { id: 'A', name: 'Polines (Tembalang)', short: 'Polines', lat: -7.0522, lng: 110.4357, svgX: 85,  svgY: 300, color: '#2563eb' },
+      B: { id: 'B', name: 'Jatingaleh / Gombel', short: 'Jatingaleh', lat: -7.0325, lng: 110.4228, svgX: 215, svgY: 125, color: '#4f46e5' },
+      C: { id: 'C', name: 'Sampangan / Tugu Muda Sel.', short: 'Sampangan', lat: -7.0185, lng: 110.4025, svgX: 215, svgY: 305, color: '#4f46e5' },
+      D: { id: 'D', name: 'Simpang Lima Semarang', short: 'Simpang Lima', lat: -6.9904, lng: 110.4229, svgX: 385, svgY: 125, color: '#4f46e5' },
+      E: { id: 'E', name: 'Pandanaran / Tugumuda Tim.', short: 'Pandanaran', lat: -6.9885, lng: 110.4135, svgX: 385, svgY: 305, color: '#4f46e5' },
+      F: { id: 'F', name: 'Kaligarang / RS Kariadi', short: 'Kaligarang', lat: -6.9968, lng: 110.4048, svgX: 300, svgY: 485, color: '#4f46e5' },
+      G: { id: 'G', name: 'Lawang Sewu', short: 'Lawang Sewu', lat: -6.9839, lng: 110.4105, svgX: 515, svgY: 300, color: '#ef4444' }
     };
 
     const EDGES = [
@@ -1184,6 +1426,51 @@
 
     const NODE_KEYS = Object.keys(NODES);
 
+    const PAGE_METADATA = {
+      dashboard: {
+        title: 'Dashboard Navigasi & Rute Graf Semarang',
+        subtitle: 'Pemodelan rute nyata Kota Semarang (Polines – Lawang Sewu) menggunakan Leaflet.js & Teori Graf',
+        printTitle: 'Laporan Analisis Rute & Algoritma Graf – Kota Semarang',
+        printSubtitle: 'Menu Dashboard • Modul M12 Graf dan Aplikasinya (Mode Peta Real & Mode Graf Abstraksi)',
+        btnLabel: 'Dashboard'
+      },
+      eksplorasi: {
+        title: 'Laboratorium Eksplorasi Graf & 7 Algoritma',
+        subtitle: 'Penelusuran struktur data internal (Queue, Stack, PQ, DP, DSU) & representasi matriks graf Semarang',
+        printTitle: 'Laporan Eksplorasi Struktur Graf & Trace 7 Algoritma',
+        printSubtitle: 'Menu Eksplorasi Graf • Modul M12 Graf dan Aplikasinya (Topologi, Trace Step-by-Step, & Matriks)',
+        btnLabel: 'Eksplorasi Graf'
+      },
+      algoritma: {
+        title: 'Pembedahan Teori & Kompleksitas 7 Algoritma Graf',
+        subtitle: 'Analisis tujuan, ide kerja, struktur data, serta kompleksitas waktu & ruang (Big-O)',
+        printTitle: 'Laporan Pembedahan Teori & Kompleksitas 7 Algoritma Graf',
+        printSubtitle: 'Menu 7 Algoritma Graf • Modul M12 Graf dan Aplikasinya',
+        btnLabel: '7 Algoritma Graf'
+      },
+      bandingkan: {
+        title: 'Perbandingan Kinerja 7 Algoritma & Simulasi Biaya',
+        subtitle: 'Evaluasi jarak tempuh, estimasi waktu, prediksi tarif perjalanan, dan efisiensi simpul',
+        printTitle: 'Laporan Perbandingan Kinerja 7 Algoritma & Statistik Biaya',
+        printSubtitle: 'Menu Bandingkan Algoritma • Modul M12 Graf dan Aplikasinya',
+        btnLabel: 'Bandingkan Algoritma'
+      },
+      challenge: {
+        title: 'Tugas / Challenge & Rubrik Praktikum M12',
+        subtitle: 'Evaluasi pemahaman konsep algoritma pencarian rute dan Minimum Spanning Tree (MST)',
+        printTitle: 'Lembar Tugas / Challenge & Rubrik Penilaian Praktikum M12',
+        printSubtitle: 'Menu Tugas / Challenge • Modul M12 Graf dan Aplikasinya',
+        btnLabel: 'Tugas / Challenge'
+      },
+      tentang: {
+        title: 'Tentang Aplikasi – Graph Route Explorer Semarang',
+        subtitle: 'Profil media pembelajaran interaktif Struktur Data & Graf – D4 TRK Polines',
+        printTitle: 'Profil & Spesifikasi Teknis Graph Route Explorer Semarang',
+        printSubtitle: 'Menu Tentang Aplikasi • Modul M12 Graf dan Aplikasinya',
+        btnLabel: 'Tentang Aplikasi'
+      }
+    };
+
     function buildAdjList() {
       const adj = {};
       NODE_KEYS.forEach(k => adj[k] = []);
@@ -1197,7 +1484,7 @@
     const ADJ = buildAdjList();
 
     // =========================================================================
-    // 2. IMPLEMENTASI 7 ALGORITMA GRAF
+    // 2. IMPLEMENTASI 7 ALGORITMA GRAF (DENGAN SNAPSHOT VISUAL PER LANGKAH)
     // =========================================================================
     function heuristic(u, v) {
       const R = 6371;
@@ -1229,12 +1516,21 @@
       while (queue.length > 0) {
         const path = queue.shift();
         const curr = path[path.length - 1];
+        const snapshotQueue = [curr, ...queue.map(p => p[p.length - 1])];
+
         steps.push({
           step: stepNum++,
           node: curr,
+          activeNode: curr,
+          visitedNodes: Array.from(visited),
+          partialPath: [...path],
+          partialEdges: [],
+          dsType: 'Queue (FIFO)',
+          dsState: `Front → [${snapshotQueue.join(' | ')}] ← Rear`,
           status: `Antrian: [${queue.map(p => p[p.length-1]).join(', ')}]`,
           desc: curr === goal ? `Tujuan ${goal} ditemukan dengan ${path.length - 1} sisi!` : `Ekspansi level dari simpul ${curr}`
         });
+
         if (curr === goal) {
           return {
             name: 'BFS',
@@ -1272,6 +1568,12 @@
         steps.push({
           step: stepNum++,
           node: curr,
+          activeNode: curr,
+          visitedNodes: Array.from(visited),
+          partialPath: [...path],
+          partialEdges: [],
+          dsType: 'Stack (LIFO)',
+          dsState: `Top → [${[...stack].reverse().map(p => p[p.length-1]).join(' | ')}]`,
           status: `Stack: [${stack.map(p => p[p.length-1]).join(', ')}]`,
           desc: curr === goal ? `Tujuan ${goal} tercapai melalui penelusuran mendalam` : `Menelusuri cabang terdalam dari ${curr}`
         });
@@ -1302,12 +1604,12 @@
       const dist = {};
       const prev = {};
       const pq = new Set(NODE_KEYS);
+      const locked = new Set();
       NODE_KEYS.forEach(k => dist[k] = Infinity);
       dist[start] = 0;
 
       const steps = [];
       let stepNum = 1;
-      let visitedCount = 0;
 
       while (pq.size > 0) {
         let u = null;
@@ -1317,12 +1619,24 @@
         if (u === null || dist[u] === Infinity) break;
 
         pq.delete(u);
-        visitedCount++;
+        locked.add(u);
+
+        const partialPath = [];
+        let traceNode = u;
+        while (traceNode) { partialPath.unshift(traceNode); traceNode = prev[traceNode]; }
 
         const distSnapshot = NODE_KEYS.filter(k => dist[k] < Infinity).map(k => `${k}=${dist[k].toFixed(1)}`).join(', ');
+        const pqList = Array.from(pq).filter(k => dist[k] < Infinity).sort((a,b) => dist[a]-dist[b]).map(k => `${k}(${dist[k].toFixed(1)})`);
+
         steps.push({
           step: stepNum++,
           node: u,
+          activeNode: u,
+          visitedNodes: Array.from(locked),
+          partialPath,
+          partialEdges: [],
+          dsType: 'Min-Priority Queue & Tabel Jarak d[]',
+          dsState: `PQ: [${pqList.join(', ') || 'kosong'}] | Terkunci: {${Array.from(locked).join(', ')}}`,
           status: distSnapshot,
           desc: u === goal ? `Tujuan ${goal} dikunci dengan jarak optimal ${dist[u].toFixed(1)} km` : `Relaksasi tetangga dari simpul ${u}`
         });
@@ -1348,7 +1662,7 @@
         name: 'Dijkstra',
         path,
         distance: dist[goal],
-        visitedCount,
+        visitedCount: locked.size,
         complexity: 'O((V + E) log V)',
         steps,
         note: 'Menjamin rute berbobot terpendek (optimal) untuk graf berbobot non-negatif.'
@@ -1376,9 +1690,21 @@
           if (current === null || fScore[n] < fScore[current]) current = n;
         });
 
+        const partialPath = [];
+        let traceNode = current;
+        while (traceNode) { partialPath.unshift(traceNode); traceNode = prev[traceNode]; }
+
+        const openListStr = Array.from(openSet).sort((a,b) => fScore[a]-fScore[b]).map(n => `${n}(f=${fScore[n].toFixed(1)})`).join(', ');
+
         steps.push({
           step: stepNum++,
           node: current,
+          activeNode: current,
+          visitedNodes: [...Array.from(closedSet), current],
+          partialPath,
+          partialEdges: [],
+          dsType: 'OpenSet (f = g + h) & ClosedSet',
+          dsState: `Open: [${openListStr}] | Closed: {${Array.from(closedSet).join(', ')}}`,
           status: `g=${gScore[current].toFixed(1)}, h=${heuristic(current, goal)}, f=${fScore[current].toFixed(1)}`,
           desc: current === goal ? `Tujuan ${goal} ditemukan lebih cepat dengan heuristik!` : `Evaluasi f(n)=g(n)+h(n) pada ${current}`
         });
@@ -1435,7 +1761,7 @@
       const steps = [];
       let stepNum = 1;
 
-      NODE_KEYS.forEach(k => {
+      NODE_KEYS.forEach((k, idx) => {
         let updates = 0;
         NODE_KEYS.forEach(i => {
           NODE_KEYS.forEach(j => {
@@ -1446,9 +1772,23 @@
             }
           });
         });
+
+        const curPath = [start];
+        let c = start;
+        while (c !== goal && next[c][goal]) {
+          c = next[c][goal];
+          curPath.push(c);
+        }
+
         steps.push({
           step: stepNum++,
           node: `Pivot ${k}`,
+          activeNode: k,
+          visitedNodes: NODE_KEYS.slice(0, idx + 1),
+          partialPath: curPath.length > 1 ? curPath : [],
+          partialEdges: [],
+          dsType: 'Matriks DP 7×7 (All-Pairs)',
+          dsState: `Pivot k=${k} | d[${start}][${goal}] = ${dist[start][goal]} km | Jalur: ${curPath.join('→')}`,
           status: `${updates} pasangan diperbarui`,
           desc: `Iterasi simpul perantara k=${k}: d[${start}][${goal}] = ${dist[start][goal]} km`
         });
@@ -1498,6 +1838,12 @@
         steps.push({
           step: stepNum++,
           node: `${minEdge.u}–${minEdge.v}`,
+          activeNode: newNode,
+          visitedNodes: Array.from(inMST),
+          partialPath: [],
+          partialEdges: [...mstEdges],
+          dsType: 'Himpunan Simpul MST & Cut Edges',
+          dsState: `Simpul MST: {${Array.from(inMST).join(', ')}} | Total Bobot: ${totalWeight} km`,
           status: `Bobot +${minEdge.weight} km (Total: ${totalWeight} km)`,
           desc: `Menambahkan simpul ${newNode} ke pohon rentang minimum`
         });
@@ -1530,6 +1876,7 @@
 
       const sortedEdges = [...EDGES].sort((a, b) => a.weight - b.weight);
       const mstEdges = [];
+      const mstNodes = new Set();
       const steps = [];
       let stepNum = 1;
       let totalWeight = 0;
@@ -1538,11 +1885,20 @@
         const accepted = union(e.u, e.v);
         if (accepted) {
           mstEdges.push(e);
+          mstNodes.add(e.u);
+          mstNodes.add(e.v);
           totalWeight = +(totalWeight + e.weight).toFixed(2);
         }
+        const rootsStr = NODE_KEYS.map(k => `${k}→${find(k)}`).join(' ');
         steps.push({
           step: stepNum++,
           node: `${e.u}–${e.v} (${e.weight} km)`,
+          activeNode: accepted ? e.v : null,
+          visitedNodes: Array.from(mstNodes),
+          partialPath: [],
+          partialEdges: [...mstEdges],
+          dsType: 'Disjoint-Set (Union-Find)',
+          dsState: `Root DSU: [${rootsStr}] | Sisi MST: ${mstEdges.length}/6`,
           status: accepted ? '✓ Diterima (MST)' : '✗ Ditolak (Membentuk Siklus)',
           desc: accepted ? `Total bobot MST sementara: ${totalWeight} km` : `Simpul ${e.u} dan ${e.v} sudah satu komponen`
         });
@@ -1584,7 +1940,7 @@
     }
 
     // =========================================================================
-    // 3. INISIALISASI PETA LEAFLET (OPENSTREETMAP TANPA API KEY) & AUTO-FIT
+    // 3. INISIALISASI PETA LEAFLET (OPENSTREETMAP TANPA API KEY) & TIGHT ZOOM
     // =========================================================================
     let map;
     let mapLayers = [];
@@ -1592,8 +1948,7 @@
     let highlightedOverride = null;
 
     function initMap() {
-      map = L.map('map').setView([-7.018, 110.421], 13);
-      // Menggunakan OpenStreetMap Standard Tile Layer yang 100% gratis tanpa API key
+      map = L.map('map', { zoomSnap: 0.25 }).setView([-7.018, 110.421], 13.5);
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
         maxZoom: 19
@@ -1604,7 +1959,7 @@
       if (!map) return;
       const allCoords = NODE_KEYS.map(k => [NODES[k].lat, NODES[k].lng]);
       const bounds = L.latLngBounds(allCoords);
-      map.fitBounds(bounds, { padding: [36, 36] });
+      map.fitBounds(bounds, { padding: [26, 26], animate: false });
     }
 
     function clearMapLayers() {
@@ -1617,38 +1972,35 @@
       const start = document.getElementById('startNode').value;
       const goal = document.getElementById('endNode').value;
 
-      // 1. Gambar semua sisi dasar abu-abu
       EDGES.forEach(e => {
         const line = L.polyline([[NODES[e.u].lat, NODES[e.u].lng], [NODES[e.v].lat, NODES[e.v].lng]], {
           color: '#64748b',
-          weight: 3.5,
-          opacity: 0.55,
+          weight: 4,
+          opacity: 0.6,
           dashArray: '6, 6'
         }).addTo(map);
         line.bindTooltip(`${e.u}–${e.v}: ${e.weight} km (${e.road})`, { sticky: true });
         mapLayers.push(line);
       });
 
-      // 2. Gambar rute alternatif sekunder jika bukan MST
       if (!activeResult.isMST && !highlightedOverride && altRoutes.length > 1) {
         const altColors = ['#f97316', '#10b981'];
         altRoutes.slice(1).forEach((r, idx) => {
           const coords = r.path.map(id => [NODES[id].lat, NODES[id].lng]);
           const poly = L.polyline(coords, {
             color: altColors[idx % altColors.length],
-            weight: 4,
-            opacity: 0.5
+            weight: 4.5,
+            opacity: 0.55
           }).addTo(map);
           mapLayers.push(poly);
         });
       }
 
-      // 3. Sorot rute utama atau MST
       if (activeResult.isMST && !highlightedOverride) {
         activeResult.mstEdges.forEach(e => {
           const poly = L.polyline([[NODES[e.u].lat, NODES[e.u].lng], [NODES[e.v].lat, NODES[e.v].lng]], {
             color: '#7c3aed',
-            weight: 6,
+            weight: 6.5,
             opacity: 0.95
           }).addTo(map);
           poly.bindPopup(`<strong>Sisi MST: ${e.u} – ${e.v}</strong><br>Jarak: ${e.weight} km<br>${e.road}`);
@@ -1660,14 +2012,13 @@
           const coords = pathToDraw.map(id => [NODES[id].lat, NODES[id].lng]);
           const poly = L.polyline(coords, {
             color: '#1d4ed8',
-            weight: 7,
+            weight: 7.5,
             opacity: 0.95
           }).addTo(map);
           mapLayers.push(poly);
         }
       }
 
-      // 4. Gambar marker setiap simpul
       NODE_KEYS.forEach(k => {
         const n = NODES[k];
         let fill = '#4f46e5';
@@ -1675,7 +2026,7 @@
         else if (k === goal) fill = '#ef4444';
 
         const circle = L.circleMarker([n.lat, n.lng], {
-          radius: 13,
+          radius: 14,
           fillColor: fill,
           color: '#ffffff',
           weight: 2.5,
@@ -1693,10 +2044,7 @@
         mapLayers.push(circle);
       });
 
-      // Pastikan seluruh titik A-G terbingkai sempurna di peta
       fitMapToAllNodes();
-
-      // Render SVG Abstract Graph
       renderAbstractSVG(activeResult, start, goal);
     }
 
@@ -1718,30 +2066,28 @@
         }
       }
 
-      // Edges
       EDGES.forEach(e => {
         const u = NODES[e.u], v = NODES[e.v];
         const isActive = activePairs.has(`${e.u}-${e.v}`);
         const stroke = isActive ? (activeResult.isMST ? '#7c3aed' : '#2563eb') : '#cbd5e1';
-        const width = isActive ? 5 : 2.5;
+        const width = isActive ? 5.5 : 3;
         const mx = (u.svgX + v.svgX) / 2;
         const my = (u.svgY + v.svgY) / 2;
 
         html += `<line x1="${u.svgX}" y1="${u.svgY}" x2="${v.svgX}" y2="${v.svgY}" stroke="${stroke}" stroke-width="${width}" />`;
-        html += `<rect x="${mx - 23}" y="${my - 11}" width="46" height="20" rx="5" fill="#fff" stroke="${isActive ? stroke : '#e2e8f0'}" />`;
-        html += `<text x="${mx}" y="${my + 3}" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">${e.weight} km</text>`;
+        html += `<rect x="${mx - 25}" y="${my - 12}" width="50" height="22" rx="6" fill="#fff" stroke="${isActive ? stroke : '#cbd5e1'}" stroke-width="1.5" />`;
+        html += `<text x="${mx}" y="${my + 3}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">${e.weight} km</text>`;
       });
 
-      // Nodes
       NODE_KEYS.forEach(k => {
         const n = NODES[k];
         let fill = '#e0e7ff', stroke = '#4f46e5', textFill = '#1e1b4b';
         if (k === start) { fill = '#2563eb'; stroke = '#1d4ed8'; textFill = '#fff'; }
         else if (k === goal) { fill = '#ef4444'; stroke = '#b91c1c'; textFill = '#fff'; }
 
-        html += `<circle cx="${n.svgX}" cy="${n.svgY}" r="24" fill="${fill}" stroke="${stroke}" stroke-width="3" />`;
-        html += `<text x="${n.svgX}" y="${n.svgY + 5}" text-anchor="middle" font-size="15" font-weight="800" fill="${textFill}">${k}</text>`;
-        html += `<text x="${n.svgX}" y="${n.svgY + 40}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">${n.short}</text>`;
+        html += `<circle cx="${n.svgX}" cy="${n.svgY}" r="26" fill="${fill}" stroke="${stroke}" stroke-width="3.5" />`;
+        html += `<text x="${n.svgX}" y="${n.svgY + 5}" text-anchor="middle" font-size="16" font-weight="800" fill="${textFill}">${k}</text>`;
+        html += `<text x="${n.svgX}" y="${n.svgY + 44}" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">${n.short}</text>`;
       });
 
       svg.innerHTML = html;
@@ -1749,59 +2095,78 @@
 
     function switchMapMode(mode) {
       currentMapMode = mode;
-      document.getElementById('btnViewMap').classList.toggle('active', mode === 'map');
-      document.getElementById('btnViewGraph').classList.toggle('active', mode === 'graph');
-      document.getElementById('realMapBox').style.display = mode === 'map' ? 'block' : 'none';
-      document.getElementById('svgGraphContainer').style.display = mode === 'graph' ? 'block' : 'none';
+      document.getElementById('realMapCard').style.display = mode === 'map' ? 'block' : 'none';
+      document.getElementById('svgGraphCard').style.display = mode === 'graph' ? 'block' : 'none';
       if (mode === 'map') {
         setTimeout(() => {
-          map.invalidateSize();
+          map.invalidateSize({ animate: false, pan: false });
           fitMapToAllNodes();
-        }, 100);
+        }, 120);
       }
     }
 
     // =========================================================================
-    // 4. SINKRONISASI PRINT PDF DUAL-MODE (MODE REAL + MODE GRAF SEKALIGUS)
+    // 4. SINKRONISASI PRINT PDF UNTUK SEMUA 6 MENU
     // =========================================================================
-    function prepareAndPrint() {
+    function syncPrintLayout() {
       const now = new Date();
       document.getElementById('printTimestamp').textContent =
         'Dicetak: ' + now.toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' }) +
         ' • ' + now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB';
 
       const activeSec = document.querySelector('.page-section.active');
-      const isDashboard = activeSec && activeSec.id === 'dashboard';
+      const secId = activeSec ? activeSec.id : 'dashboard';
+      const meta = PAGE_METADATA[secId] || PAGE_METADATA.dashboard;
 
-      if (isDashboard && map) {
-        setTimeout(() => {
-          map.invalidateSize();
-          fitMapToAllNodes();
-          window.print();
-        }, 250);
-      } else {
-        window.print();
+      document.getElementById('printReportTitle').textContent = meta.printTitle;
+      document.getElementById('printReportSubtitle').textContent = meta.printSubtitle;
+
+      if (secId === 'dashboard' && map) {
+        const realCard = document.getElementById('realMapCard');
+        const svgCard = document.getElementById('svgGraphCard');
+        const mapEl = document.getElementById('map');
+
+        realCard.style.display = 'block';
+        svgCard.style.display = 'block';
+        mapEl.style.width = '520px';
+        mapEl.style.height = '520px';
+        mapEl.style.margin = '0 auto';
+
+        map.invalidateSize({ animate: false, pan: false });
+        fitMapToAllNodes();
+      } else if (secId === 'bandingkan') {
+        renderComparisonPage();
+      } else if (secId === 'eksplorasi') {
+        renderExploreStepState();
       }
     }
 
+    function prepareAndPrint() {
+      stopExploreAutoPlay();
+      syncPrintLayout();
+      setTimeout(() => {
+        syncPrintLayout();
+        setTimeout(() => {
+          window.print();
+        }, 350);
+      }, 200);
+    }
+
     window.addEventListener('beforeprint', () => {
-      const now = new Date();
-      document.getElementById('printTimestamp').textContent =
-        'Dicetak: ' + now.toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' }) +
-        ' • ' + now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB';
-      if (map) {
-        map.invalidateSize();
-        fitMapToAllNodes();
-      }
+      stopExploreAutoPlay();
+      syncPrintLayout();
     });
 
     window.addEventListener('afterprint', () => {
-      // Kembalikan tampilan tab tunggal di layar sesuai mode aktif user
+      const mapEl = document.getElementById('map');
+      mapEl.style.width = '100%';
+      mapEl.style.height = '460px';
+      mapEl.style.margin = '0';
       switchMapMode(currentMapMode);
     });
 
     // =========================================================================
-    // 5. UPDATE DASHBOARD, PERBANDINGAN, & EKSPLORASI
+    // 5. UPDATE DASHBOARD, PERBANDINGAN, & EKSPLORASI INTERAKTIF 7 ALGORITMA
     // =========================================================================
     function formatRupiah(num) {
       return 'Rp ' + Math.round(num).toLocaleString('id-ID');
@@ -1834,6 +2199,8 @@
 
       document.getElementById('compStart').value = start;
       document.getElementById('compEnd').value = goal;
+      document.getElementById('expStartNode').value = start;
+      document.getElementById('expEndNode').value = goal;
 
       const res = getAlgoResult(algoKey, start, goal);
       const altRoutes = findAlternativeRoutes(start, goal);
@@ -1893,6 +2260,7 @@
 
       renderVisuals(res, altRoutes);
       renderComparisonPage();
+      selectExploreAlgo(algoKey, true);
     }
 
     function selectAltRoute(idx) {
@@ -1916,7 +2284,263 @@
     }
 
     // =========================================================================
-    // 6. HALAMAN PERBANDINGAN 7 ALGORITMA & GRAFIK BIAYA
+    // 6. HALAMAN EKSPLORASI GRAF INTERAKTIF (7 ALGORITMA & STEP-BY-STEP)
+    // =========================================================================
+    let currentExploreAlgo = 'dijkstra';
+    let currentExploreResult = null;
+    let currentExploreStepIdx = 0;
+    let exploreAutoTimer = null;
+
+    function stopExploreAutoPlay() {
+      if (exploreAutoTimer) {
+        clearInterval(exploreAutoTimer);
+        exploreAutoTimer = null;
+      }
+      const btn = document.getElementById('btnAutoPlayExplore');
+      if (btn) btn.textContent = '▶️ Auto';
+    }
+
+    function selectExploreAlgo(algoKey, keepFinal = false) {
+      stopExploreAutoPlay();
+      currentExploreAlgo = algoKey;
+
+      document.querySelectorAll('.algo-tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.algo === algoKey);
+      });
+
+      const start = document.getElementById('expStartNode').value;
+      const goal = document.getElementById('expEndNode').value;
+      currentExploreResult = getAlgoResult(algoKey, start, goal);
+
+      document.getElementById('exploreModeBadge').textContent = `Mode: ${currentExploreResult.name} (${currentExploreResult.complexity})`;
+      currentExploreStepIdx = keepFinal ? currentExploreResult.steps.length - 1 : 0;
+
+      renderExploreStepState();
+      renderExplorationMatrices(currentExploreResult);
+    }
+
+    function syncExploreNodes() {
+      document.getElementById('startNode').value = document.getElementById('expStartNode').value;
+      document.getElementById('endNode').value = document.getElementById('expEndNode').value;
+      selectExploreAlgo(currentExploreAlgo, false);
+    }
+
+    function stepExplore(delta) {
+      stopExploreAutoPlay();
+      if (!currentExploreResult) return;
+      const maxIdx = currentExploreResult.steps.length - 1;
+      currentExploreStepIdx = Math.max(0, Math.min(maxIdx, currentExploreStepIdx + delta));
+      renderExploreStepState();
+    }
+
+    function jumpToExploreStep(idx) {
+      stopExploreAutoPlay();
+      currentExploreStepIdx = idx;
+      renderExploreStepState();
+    }
+
+    function resetExploreToFinal() {
+      stopExploreAutoPlay();
+      if (!currentExploreResult) return;
+      currentExploreStepIdx = currentExploreResult.steps.length - 1;
+      renderExploreStepState();
+    }
+
+    function toggleAutoPlayExplore() {
+      if (exploreAutoTimer) {
+        stopExploreAutoPlay();
+        return;
+      }
+      if (!currentExploreResult) return;
+      if (currentExploreStepIdx >= currentExploreResult.steps.length - 1) {
+        currentExploreStepIdx = 0;
+        renderExploreStepState();
+      }
+      document.getElementById('btnAutoPlayExplore').textContent = '⏸️ Pause';
+      exploreAutoTimer = setInterval(() => {
+        if (currentExploreStepIdx < currentExploreResult.steps.length - 1) {
+          currentExploreStepIdx++;
+          renderExploreStepState();
+        } else {
+          stopExploreAutoPlay();
+        }
+      }, 950);
+    }
+
+    function renderExploreStepState() {
+      if (!currentExploreResult) return;
+      const steps = currentExploreResult.steps;
+      const total = steps.length;
+      const stepObj = steps[currentExploreStepIdx];
+      const isFinalStep = currentExploreStepIdx === total - 1;
+
+      document.getElementById('expStepCounter').textContent =
+        `Langkah ${currentExploreStepIdx + 1} / ${total}${isFinalStep ? ' (Hasil Akhir)' : ''}`;
+
+      document.getElementById('dsStructName').textContent = `STRUKTUR DATA: ${stepObj.dsType}`;
+      document.getElementById('dsComplexityTag').textContent = currentExploreResult.complexity;
+      document.getElementById('dsInspectorContent').innerHTML = `
+        <div><strong>[Step #${stepObj.step}]</strong> ${stepObj.desc}</div>
+        <div style="margin-top:4px; color:#a5f3fc;">${stepObj.dsState}</div>
+        <div style="margin-top:4px; color:#fde68a;">Hasil Akhir: ${
+          currentExploreResult.isMST
+            ? `MST ${currentExploreResult.mstEdges.length} sisi (${currentExploreResult.distance.toFixed(1)} km)`
+            : `${currentExploreResult.path.join(' → ')} (${currentExploreResult.distance.toFixed(1)} km)`
+        }</div>
+      `;
+
+      document.getElementById('exploreStepTableBody').innerHTML = steps.map((s, idx) => `
+        <tr class="step-row-clickable ${idx === currentExploreStepIdx ? 'step-row-active' : ''}" onclick="jumpToExploreStep(${idx})">
+          <td><strong>#${s.step}</strong></td>
+          <td><span class="badge badge-blue">${s.node}</span></td>
+          <td class="mono">${s.status}</td>
+          <td>${s.desc}</td>
+        </tr>
+      `).join('');
+
+      const svg = document.getElementById('exploreSvg');
+      const start = document.getElementById('expStartNode').value;
+      const goal = document.getElementById('expEndNode').value;
+      const visitedSet = new Set(stepObj.visitedNodes || []);
+      const activePairs = new Set();
+
+      if (currentExploreResult.isMST) {
+        const edgesToHighlight = isFinalStep ? currentExploreResult.mstEdges : (stepObj.partialEdges || []);
+        edgesToHighlight.forEach(e => {
+          activePairs.add(`${e.u}-${e.v}`);
+          activePairs.add(`${e.v}-${e.u}`);
+        });
+      } else {
+        const pathToHighlight = isFinalStep ? currentExploreResult.path : (stepObj.partialPath || []);
+        for (let i = 0; i < pathToHighlight.length - 1; i++) {
+          activePairs.add(`${pathToHighlight[i]}-${pathToHighlight[i+1]}`);
+          activePairs.add(`${pathToHighlight[i+1]}-${pathToHighlight[i]}`);
+        }
+      }
+
+      let html = '';
+      EDGES.forEach(e => {
+        const u = NODES[e.u], v = NODES[e.v];
+        const isActive = activePairs.has(`${e.u}-${e.v}`);
+        const stroke = isActive ? (currentExploreResult.isMST ? '#7c3aed' : '#2563eb') : '#cbd5e1';
+        const width = isActive ? 5.5 : 3;
+        const mx = (u.svgX + v.svgX) / 2;
+        const my = (u.svgY + v.svgY) / 2;
+
+        html += `<line x1="${u.svgX}" y1="${u.svgY}" x2="${v.svgX}" y2="${v.svgY}" stroke="${stroke}" stroke-width="${width}" />`;
+        html += `<rect x="${mx - 25}" y="${my - 12}" width="50" height="22" rx="6" fill="#fff" stroke="${isActive ? stroke : '#cbd5e1'}" stroke-width="1.5" />`;
+        html += `<text x="${mx}" y="${my + 3}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">${e.weight} km</text>`;
+      });
+
+      NODE_KEYS.forEach(k => {
+        const n = NODES[k];
+        let fill = '#e0e7ff', stroke = '#4f46e5', textFill = '#1e1b4b';
+        if (k === stepObj.activeNode) {
+          fill = '#f59e0b'; stroke = '#b45309'; textFill = '#fff';
+        } else if (k === start) {
+          fill = '#2563eb'; stroke = '#1d4ed8'; textFill = '#fff';
+        } else if (k === goal) {
+          fill = '#ef4444'; stroke = '#b91c1c'; textFill = '#fff';
+        } else if (visitedSet.has(k)) {
+          fill = '#10b981'; stroke = '#047857'; textFill = '#fff';
+        }
+
+        html += `<circle cx="${n.svgX}" cy="${n.svgY}" r="26" fill="${fill}" stroke="${stroke}" stroke-width="3.5" />`;
+        html += `<text x="${n.svgX}" y="${n.svgY + 5}" text-anchor="middle" font-size="16" font-weight="800" fill="${textFill}">${k}</text>`;
+        html += `<text x="${n.svgX}" y="${n.svgY + 44}" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">${n.short}</text>`;
+      });
+
+      svg.innerHTML = html;
+    }
+
+    function renderExplorationMatrices(activeResult) {
+      const activePairs = new Set();
+      if (activeResult) {
+        if (activeResult.isMST) {
+          activeResult.mstEdges.forEach(e => {
+            activePairs.add(`${e.u}-${e.v}`);
+            activePairs.add(`${e.v}-${e.u}`);
+          });
+        } else if (activeResult.path) {
+          for (let i = 0; i < activeResult.path.length - 1; i++) {
+            activePairs.add(`${activeResult.path[i]}-${activeResult.path[i+1]}`);
+            activePairs.add(`${activeResult.path[i+1]}-${activeResult.path[i]}`);
+          }
+        }
+      }
+
+      document.getElementById('edgeListBody').innerHTML = EDGES.map((e, i) => {
+        const isAct = activePairs.has(`${e.u}-${e.v}`);
+        return `<tr class="${isAct ? 'cell-active-edge' : ''}"><td>${i + 1}</td><td><strong>${e.u} – ${e.v}</strong></td><td>${e.weight.toFixed(1)}</td></tr>`;
+      }).join('');
+
+      document.getElementById('adjListBox').innerHTML = NODE_KEYS.map(k => {
+        const neighbors = ADJ[k].map(n => `${n.to}(${n.weight})`).join(', ');
+        return `<div><strong>${k}</strong> : { ${neighbors} }</div>`;
+      }).join('');
+
+      document.getElementById('degreeChart').innerHTML = NODE_KEYS.map(k => {
+        const deg = ADJ[k].length;
+        return `
+          <div class="bar-col">
+            <div class="bar-fill" style="height:${deg * 32}px;">
+              <span class="bar-val">${deg}</span>
+            </div>
+            <div class="bar-lbl">${k}</div>
+          </div>
+        `;
+      }).join('');
+
+      let adjHTML = '<table><thead><tr><th></th>' + NODE_KEYS.map(k => `<th>${k}</th>`).join('') + '</tr></thead><tbody>';
+      let wgtHTML = '<table><thead><tr><th></th>' + NODE_KEYS.map(k => `<th>${k}</th>`).join('') + '</tr></thead><tbody>';
+
+      NODE_KEYS.forEach(r => {
+        adjHTML += `<tr><th>${r}</th>`;
+        wgtHTML += `<tr><th>${r}</th>`;
+        NODE_KEYS.forEach(c => {
+          if (r === c) {
+            adjHTML += '<td>0</td>';
+            wgtHTML += '<td>0</td>';
+          } else {
+            const edge = ADJ[r].find(n => n.to === c);
+            const isAct = activePairs.has(`${r}-${c}`);
+            adjHTML += `<td class="${isAct ? 'cell-active-edge' : ''}">${edge ? '<strong>1</strong>' : '0'}</td>`;
+            wgtHTML += `<td class="${isAct ? 'cell-active-edge' : ''}">${edge ? `<strong>${edge.weight.toFixed(1)}</strong>` : '∞'}</td>`;
+          }
+        });
+        adjHTML += '</tr>';
+        wgtHTML += '</tr>';
+      });
+      document.getElementById('adjMatrixContainer').innerHTML = adjHTML + '</tbody></table>';
+      document.getElementById('weightMatrixContainer').innerHTML = wgtHTML + '</tbody></table>';
+
+      let incHTML = '<table><thead><tr><th>Simpul \\ Sisi</th>' + EDGES.map(e => `<th>${e.u}-${e.v}</th>`).join('') + '</tr></thead><tbody>';
+      NODE_KEYS.forEach(k => {
+        incHTML += `<tr><th>${k}</th>`;
+        EDGES.forEach(e => {
+          const isAct = activePairs.has(`${e.u}-${e.v}`) && (e.u === k || e.v === k);
+          const val = (e.u === k || e.v === k) ? '<strong>1</strong>' : '0';
+          incHTML += `<td class="${isAct ? 'cell-active-edge' : ''}">${val}</td>`;
+        });
+        incHTML += '</tr>';
+      });
+      document.getElementById('incidenceMatrixContainer').innerHTML = incHTML + '</tbody></table>';
+
+      const fw = runFloydWarshall('A', 'G');
+      let fwHTML = '<table><thead><tr><th>Dari \\ Ke</th>' + NODE_KEYS.map(k => `<th>${k}</th>`).join('') + '</tr></thead><tbody>';
+      NODE_KEYS.forEach(r => {
+        fwHTML += `<tr><th>${r}</th>`;
+        NODE_KEYS.forEach(c => {
+          const val = fw.matrix[r][c];
+          fwHTML += `<td>${r === c ? '0' : `<strong>${val.toFixed(1)}</strong>`}</td>`;
+        });
+        fwHTML += '</tr>';
+      });
+      document.getElementById('floydMatrixContainer').innerHTML = fwHTML + '</tbody></table>';
+    }
+
+    // =========================================================================
+    // 7. HALAMAN PERBANDINGAN 7 ALGORITMA & GRAFIK BIAYA
     // =========================================================================
     function syncCompareSelects() {
       document.getElementById('startNode').value = document.getElementById('compStart').value;
@@ -1951,7 +2575,6 @@
       const activeCost = computeCost(activeRes.distance);
       const isActiveOptimal = !activeRes.isMST && activeRes.distance === minRouteDist;
 
-      // Render Panel Review Otomatis Algoritma yang Sedang Aktif di Dashboard
       const diffDist = +(activeRes.distance - minRouteDist).toFixed(2);
       let comparisonVerdict = '';
       if (activeRes.isMST) {
@@ -2018,7 +2641,7 @@
 
       const maxDist = Math.max(...results.map(r => r.distance), 10);
       document.getElementById('distBarChart').innerHTML = results.map(r => {
-        const pct = Math.round((r.distance / maxDist) * 145);
+        const pct = Math.round((r.distance / maxDist) * 135);
         const isOpt = !r.isMST && r.distance === minRouteDist;
         const isInUse = r.key === activeAlgoKey;
         return `
@@ -2027,7 +2650,7 @@
               <span class="bar-val">${r.distance.toFixed(1)} km</span>
             </div>
             <div class="bar-lbl" style="${isInUse ? 'color:var(--primary); font-weight:800;' : ''}">
-              ${r.name}${isInUse ? ' (In-Use)' : ''}
+              ${r.name}${isInUse ? '<br><span style="font-size:10px;">(In-Use)</span>' : ''}
             </div>
           </div>
         `;
@@ -2037,7 +2660,7 @@
       const maxCost = Math.max(...costs, 10000);
       document.getElementById('costBarChart').innerHTML = results.map((r, idx) => {
         const c = costs[idx];
-        const pct = Math.round((c / maxCost) * 145);
+        const pct = Math.round((c / maxCost) * 135);
         const isOpt = !r.isMST && r.distance === minRouteDist;
         const isInUse = r.key === activeAlgoKey;
         return `
@@ -2046,7 +2669,7 @@
               <span class="bar-val">Rp ${(c/1000).toFixed(1)}k</span>
             </div>
             <div class="bar-lbl" style="${isInUse ? 'color:var(--primary); font-weight:800;' : ''}">
-              ${r.name}${isInUse ? ' (In-Use)' : ''}
+              ${r.name}${isInUse ? '<br><span style="font-size:10px;">(In-Use)</span>' : ''}
             </div>
           </div>
         `;
@@ -2054,64 +2677,8 @@
     }
 
     // =========================================================================
-    // 7. RENDER HALAMAN EKSPLORASI GRAF & 7 KARTU ALGORITMA
+    // 8. RENDER 7 KARTU ALGORITMA
     // =========================================================================
-    function renderExplorationMatrices() {
-      document.getElementById('edgeListBody').innerHTML = EDGES.map((e, i) => `
-        <tr><td>${i + 1}</td><td><strong>${e.u} – ${e.v}</strong></td><td>${e.weight.toFixed(1)}</td></tr>
-      `).join('');
-
-      document.getElementById('adjListBox').innerHTML = NODE_KEYS.map(k => {
-        const neighbors = ADJ[k].map(n => `${n.to}(${n.weight})`).join(', ');
-        return `<div><strong>${k}</strong> : { ${neighbors} }</div>`;
-      }).join('');
-
-      document.getElementById('degreeChart').innerHTML = NODE_KEYS.map(k => {
-        const deg = ADJ[k].length;
-        return `
-          <div class="bar-col">
-            <div class="bar-fill" style="height:${deg * 32}px;">
-              <span class="bar-val">${deg}</span>
-            </div>
-            <div class="bar-lbl">${k}</div>
-          </div>
-        `;
-      }).join('');
-
-      let adjHTML = '<table><thead><tr><th></th>' + NODE_KEYS.map(k => `<th>${k}</th>`).join('') + '</tr></thead><tbody>';
-      let wgtHTML = '<table><thead><tr><th></th>' + NODE_KEYS.map(k => `<th>${k}</th>`).join('') + '</tr></thead><tbody>';
-
-      NODE_KEYS.forEach(r => {
-        adjHTML += `<tr><th>${r}</th>`;
-        wgtHTML += `<tr><th>${r}</th>`;
-        NODE_KEYS.forEach(c => {
-          if (r === c) {
-            adjHTML += '<td>0</td>';
-            wgtHTML += '<td>0</td>';
-          } else {
-            const edge = ADJ[r].find(n => n.to === c);
-            adjHTML += `<td>${edge ? '<strong>1</strong>' : '0'}</td>`;
-            wgtHTML += `<td>${edge ? `<strong>${edge.weight.toFixed(1)}</strong>` : '∞'}</td>`;
-          }
-        });
-        adjHTML += '</tr>';
-        wgtHTML += '</tr>';
-      });
-      document.getElementById('adjMatrixContainer').innerHTML = adjHTML + '</tbody></table>';
-      document.getElementById('weightMatrixContainer').innerHTML = wgtHTML + '</tbody></table>';
-
-      let incHTML = '<table><thead><tr><th>Simpul \ Sisi</th>' + EDGES.map(e => `<th>${e.u}-${e.v}</th>`).join('') + '</tr></thead><tbody>';
-      NODE_KEYS.forEach(k => {
-        incHTML += `<tr><th>${k}</th>`;
-        EDGES.forEach(e => {
-          const val = (e.u === k || e.v === k) ? '<strong>1</strong>' : '0';
-          incHTML += `<td>${val}</td>`;
-        });
-        incHTML += '</tr>';
-      });
-      document.getElementById('incidenceMatrixContainer').innerHTML = incHTML + '</tbody></table>';
-    }
-
     function renderAlgoCatalog() {
       const catalog = [
         { key: 'bfs', title: '1. BFS (Breadth-First Search)', goal: 'Rute dengan jumlah segmen/sisi minimum (unweighted).', idea: 'Menelusuri graf melebar per level menggunakan struktur data Antrian (Queue / FIFO).', time: 'O(V + E)', space: 'O(V)' },
@@ -2134,9 +2701,14 @@
             <div class="algo-meta mono">
               Waktu: <strong>${c.time}</strong> | Memori: <strong>${c.space}</strong>
             </div>
-            <button class="btn btn-primary btn-sm no-print" style="width:100%; justify-content:center;" onclick="launchAlgoFromCatalog('${c.key}')">
-              ▶️ Uji di Dashboard
-            </button>
+            <div style="display:flex; gap:6px;">
+              <button class="btn btn-sm no-print" style="flex:1; justify-content:center;" onclick="launchAlgoToExplore('${c.key}')">
+                🔬 Eksplorasi
+              </button>
+              <button class="btn btn-primary btn-sm no-print" style="flex:1; justify-content:center;" onclick="launchAlgoFromCatalog('${c.key}')">
+                ▶️ Dashboard
+              </button>
+            </div>
           </div>
         </div>
       `).join('');
@@ -2148,8 +2720,13 @@
       updateAllViews();
     }
 
+    function launchAlgoToExplore(key) {
+      navigateTo('eksplorasi');
+      selectExploreAlgo(key, false);
+    }
+
     // =========================================================================
-    // 8. INTERAKSI CHALLENGE & DOWNLOAD CSV
+    // 9. INTERAKSI CHALLENGE & DOWNLOAD CSV
     // =========================================================================
     function checkChallenge(num) {
       const fb = document.getElementById(`fb${num}`);
@@ -2207,22 +2784,31 @@
     }
 
     // =========================================================================
-    // 9. NAVIGASI SPA & BOOTSTRAP
+    // 10. NAVIGASI SPA & BOOTSTRAP
     // =========================================================================
     function navigateTo(targetId) {
+      stopExploreAutoPlay();
       document.querySelectorAll('.nav-item').forEach(item => {
         item.classList.toggle('active', item.dataset.target === targetId);
       });
       document.querySelectorAll('.page-section').forEach(sec => {
         sec.classList.toggle('active', sec.id === targetId);
       });
+
+      const meta = PAGE_METADATA[targetId] || PAGE_METADATA.dashboard;
+      document.getElementById('pageTitle').textContent = meta.title;
+      document.getElementById('pageSubtitle').textContent = meta.subtitle;
+      document.getElementById('btnPrintReport').textContent = `🖨️ Cetak Laporan PDF (${meta.btnLabel})`;
+
       if (targetId === 'dashboard' && currentMapMode === 'map') {
         setTimeout(() => {
-          map.invalidateSize();
+          map.invalidateSize({ animate: false, pan: false });
           fitMapToAllNodes();
         }, 120);
       } else if (targetId === 'bandingkan') {
         renderComparisonPage();
+      } else if (targetId === 'eksplorasi') {
+        selectExploreAlgo(currentExploreAlgo, true);
       }
     }
 
@@ -2232,7 +2818,7 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      const selects = ['startNode', 'endNode', 'compStart', 'compEnd'];
+      const selects = ['startNode', 'endNode', 'compStart', 'compEnd', 'expStartNode', 'expEndNode'];
       selects.forEach(id => {
         const el = document.getElementById(id);
         NODE_KEYS.forEach(k => {
@@ -2247,13 +2833,14 @@
       document.getElementById('endNode').value = 'G';
       document.getElementById('compStart').value = 'A';
       document.getElementById('compEnd').value = 'G';
+      document.getElementById('expStartNode').value = 'A';
+      document.getElementById('expEndNode').value = 'G';
 
       document.querySelectorAll('.nav-item').forEach(item => {
         item.addEventListener('click', () => navigateTo(item.dataset.target));
       });
 
       initMap();
-      renderExplorationMatrices();
       renderAlgoCatalog();
       updateAllViews();
     });
